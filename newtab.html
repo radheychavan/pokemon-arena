@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pokémon 6v6 Battle Simulator (External Python)</title>
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+  <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Pokémon Arena: 6v6 Python Showdown</h1>
+    
+    <div class="controls">
+      <button id="start-btn" 
+              py-click="setup_teams" 
+              onclick="const audio = document.getElementById('bg-music'); if(audio) { audio.volume = 0.25; audio.play().catch(e => console.log('Audio error:', e)); }">
+        Catch Teams & Ready
+      </button>
+      <button id="battle-btn" py-click="start_battle" disabled>BATTLE!</button>
+    </div>
+
+    <div class="arena">
+      <div class="team-box">
+        <h2>Your Team (<span id="player-count">0</span>/6)</h2>
+        <div id="player-grid" class="grid"></div>
+      </div>
+
+      <div class="team-box opponent">
+        <h2>Opponent's Team (<span id="opp-count">0</span>/6)</h2>
+        <div id="opp-grid" class="grid"></div>
+      </div>
+    </div>
+
+    <h3>Battle Log</h3>
+    <div id="battle-log">Click "Catch Teams & Ready" to scout the field...</div>
+  </div>
+
+  <audio id="bg-music" src="pokemon_opening_theme.mp3" loop></audio>
+  
+  <script type="py" src="app.py" config='{"packages":[]}'></script>
+
+</body>
+</html>
